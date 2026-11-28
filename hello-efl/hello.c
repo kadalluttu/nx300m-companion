@@ -100,9 +100,12 @@ elm_main(int argc, char **argv)
    elm_win_resize_object_add(win, box);
    evas_object_show(box);
 
-   Evas_Object *bg = elm_bg_add(box); g_bg = bg;
-   elm_bg_color_set(bg, 255, 255, 255);
+   /* plain evas rect background: theme-independent, always sizes correctly,
+      and clears stale canvas content between layout passes */
+   Evas_Object *bg = evas_object_rectangle_add(evas_object_evas_get(win));
+   evas_object_color_set(bg, 255, 255, 255, 255);
    evas_object_size_hint_weight_set(bg, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
+   evas_object_size_hint_align_set(bg, EVAS_HINT_FILL, EVAS_HINT_FILL);
    elm_box_pack_end(box, bg);
    evas_object_show(bg);
 
