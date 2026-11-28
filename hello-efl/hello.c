@@ -61,14 +61,16 @@ _shot_cb(void *data)
    const unsigned int *px = ecore_evas_buffer_pixels_get(ee);
    const char *out = getenv("NX_SHOT");
    if (!out) out = "/tmp/shot.raw";
+   /* use the ACTUAL window size — the theme may have resized it */
    int w = 400, h = 300;
+   ecore_evas_geometry_get(ee, NULL, NULL, &w, &h);
    FILE *f = fopen(out, "wb");
    if (f && px)
      {
         /* dump raw ARGB words for offline analysis + a few samples to stdout */
         fwrite(px, 4, w * h, f);
-        fprintf(stderr, "SHOT: %08x %08x %08x %08x\n",
-                px[0], px[w*150+200], px[w*280+200], px[w*299+399]);
+        fprintf(stderr, "SHOT %dx%d: %08x %08x %08x %08x\n", w, h,
+                px[0], px[w*150+w/2], px[w*(h*14/15)+w/2], px[w*h-1]);
      }
    if (f) fclose(f);
    elm_exit();
