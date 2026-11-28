@@ -38,9 +38,22 @@ via `DISPLAY=:0` — buttons, labels, your own UI, without touching the firmware
 - `inetd.conf` — telnet (root) + ftpd for remote control
 - See `sdcard-package/README.txt` for usage
 
-### 📚 `docs/` — render proofs & analysis
-Screenshots rendered by the camera's own EFL stack under emulation, before/
-after LUT comparisons, and the film-LUT contact sheet.
+### 📚 `docs/` — full project documentation
+- **[firmware-analysis.md](docs/firmware-analysis.md)** — SLP container format
+  (headers, JAMCRC, magic table), verified partition tables, UBI geometry,
+  the `autoexec.sh` stub disassembly, forensic MFW diff, GUI architecture
+- **[toolchain.md](docs/toolchain.md)** — the complete no-root cross-compile
+  environment: cross-gcc setup, Samsung's own dev sysroot, glibc 2.13 CRT,
+  qemu headless testing, running the camera's own tools on your PC
+- **[flashing.md](docs/flashing.md)** — flashing stock/MFW firmware, sources,
+  brick recovery (dnloader mode), post-flash checklist
+- **[color-science.md](docs/color-science.md)** — what the IQ framework
+  contains (`ipcs_3d_lut` & friends), three customization levels,
+  film-LUT recipes with measured results
+- **[gui-development.md](docs/gui-development.md)** — four ways to add
+  features to the camera GUI, Edje theme decompile/recompile workflow
+- Render proofs: hello app + LUT contact sheet
+
 
 ## How it works
 
