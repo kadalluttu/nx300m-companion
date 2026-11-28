@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NX300M Companion</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: #0d1117; color: #e6edf3; line-height: 1.6; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  h1 { font-size: 2rem; margin-bottom: 0.2rem; }
+  .tag { color: #8b949e; margin-top: 0; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px;
+          padding: 1.2rem 1.4rem; margin: 1.4rem 0; }
+  .card h2 { margin-top: 0; font-size: 1.15rem; color: #58a6ff; }
+  a { color: #58a6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #21262d; padding: 0.15em 0.4em; border-radius: 6px;
+         font-size: 0.9em; }
+  img { max-width: 100%; border-radius: 10px; display: block; margin: 0.8rem 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .badge { display: inline-block; background: #1f6feb33; color: #58a6ff;
+           border: 1px solid #58a6ff44; padding: 0.1rem 0.6rem; border-radius: 999px;
+           font-size: 0.8rem; margin-right: 0.4rem; }
+  footer { color: #8b949e; font-size: 0.85rem; margin-top: 3rem;
+           border-top: 1px solid #21262d; padding-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📷 NX300M Companion</h1>
+  <p class="tag">Custom firmware toolkit for the Samsung NX300M — Linux-powered camera hacking, in-camera 3D LUTs, native GUI apps.</p>
+  <p>
+    <span class="badge">DRIMeIV</span>
+    <span class="badge">Tizen 1.0</span>
+    <span class="badge">Linux 3.5</span>
+    <span class="badge">EFL / Edje</span>
+  </p>
+
+  <div class="card">
+    <h2>🎞️ In-camera 3D LUT developer</h2>
+    <p><code>nxlut</code> applies industry-standard <code>.cube</code> LUTs to JPEG
+    photos <strong>on the camera</strong> — film simulations and graded looks with
+    zero PC involved. Ships with 8 film-inspired LUTs and accepts any commercial
+    <code>.cube</code>. Verified pixel-exact (max deviation 0.26/255).</p>
+    <img src="film_luts_contact_sheet.jpg" alt="Film LUT contact sheet: original vs velvia, provia, astia, classic chrome, classic neg, acros, eterna">
+    <img src="before_after.png" alt="Before and after: original photo vs warm film LUT grade">
+  </div>
+
+  <div class="card">
+    <h2>🖥️ Native GUI apps on the camera screen</h2>
+    <p>A cross-compilation framework for EFL apps that render on the camera's own
+    touchscreen via <code>DISPLAY=:0</code> — using the camera's exact library
+    versions. Below: a demo app rendered by the camera's own theme engine.</p>
+    <img src="nx_hello_tizen_hd.png" alt="Hello world EFL app rendered with the camera's tizen-hd theme" style="max-width:420px">
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>💾 SD-card package</h2>
+      <p><code>autoexec.sh</code> boot hook, auto-LUT watcher, telnet/FTP root
+      access — everything runs from the SD card after a one-time firmware flash.</p>
+    </div>
+    <div class="card">
+      <h2>📚 Source &amp; docs</h2>
+      <p>
+        <a href="https://github.com/kadallutt/nx300m-companion">GitHub repository</a><br>
+        <a href="https://github.com/ge0rg/samsung-nx-hacks">samsung-nx-hacks (upstream)</a><br>
+        <a href="https://github.com/fritzchentastig/NX300M-MFW">NX300M-MFW firmware</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    MIT licensed. LUTs are approximations of film-stock characteristics, no vendor
+    endorsement. Built on the samsung-nx-hacks community knowledge base.
+  </footer>
+</div>
+</body>
+</html>
