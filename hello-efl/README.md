@@ -53,7 +53,7 @@ correct everywhere).
 ) &
 ```
 
-Render proof: `docs/hello_efl_render.png` — the demo rendered by the
+Render proof: `docs/hello_app_tizen_hd_render.png` — the demo rendered by the
 camera's own theme engine (via the buffer engine under emulation).
 
 ## On-device caveats
