@@ -1,0 +1,14 @@
+# Firmware images & archives — never commit (hundreds of MB, not ours to host)
+*.bin
+*.zip
+*.tar.gz
+*.img
+*.raw
+# OSS source tarball
+oss-source*
+# Build artifacts
+hello
+nxlut
+*.o
+# Local scratch
+*.log
