@@ -6,9 +6,9 @@
 *.raw
 # OSS source tarball
 oss-source*
-# Build artifacts
-hello
-nxlut
+# Build artifacts (compiled binaries only — not the source directories!)
+hello-efl/hello
+nxlut/nxlut
 *.o
 # Local scratch
 *.log
