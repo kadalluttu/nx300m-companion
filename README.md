@@ -70,8 +70,10 @@ via `DISPLAY=:0` — buttons, labels, your own UI, without touching the firmware
 
 ## Getting started
 
-1. Flash [NX300M-MFW](https://github.com/fritzchentastig/NX300M-MFW/releases)
-   (one-time; enables `autoexec.sh`)
+1. Flash firmware (one-time):
+   **[our custom build](https://github.com/kadalluttu/nx300m-companion/releases/tag/firmware)**
+   (MFW base + nxlut + LUTs baked in — recommended) or
+   [NX300M-MFW](https://github.com/fritzchentastig/NX300M-MFW/releases)
 2. Copy the contents of `sdcard-package/` (plus `nxlut` and `luts/`) to an
    exFAT SD card
 3. Boot the camera — telnet in, or just shoot: photos get graded copies
