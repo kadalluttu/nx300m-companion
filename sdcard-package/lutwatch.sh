@@ -26,9 +26,10 @@ NXLUT=/mnt/mmc/nxlut
 
 while true; do
     if [ -f "$LUT" ] && [ -d "$DCIM" ]; then
-        find "$DCIM" -name "*.jpg" ! -name "*_LUT.jpg" -newer "$STAMP" 2>/dev/null | while read -r f; do
+        # Samsung writes SAM_xxxx.JPG (uppercase) — match both cases
+        find "$DCIM" \( -name "*.jpg" -o -name "*.JPG" -o -name "*.jpeg" -o -name "*.JPEG" \) ! -name "*_LUT.*" -newer "$STAMP" 2>/dev/null | while read -r f; do
             d=$(dirname "$f")
-            b=$(basename "$f" .jpg)
+            b=$(basename "$f" | sed 's/\.[Jj][Pp][Ee]*[Gg]$//')
             # skip files still being written (< 5s old)
             age=$(( $(date +%s) - $(stat -c %Y "$f" 2>/dev/null || echo 0) ))
             [ "$age" -lt 5 ] && continue
