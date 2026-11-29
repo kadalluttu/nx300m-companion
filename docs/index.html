@@ -10,6 +10,9 @@
   body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
          background: #0d1117; color: #e6edf3; line-height: 1.6; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  .warn { background: #2d1a1a; border: 1px solid #f8514966; border-radius: 12px;
+          padding: 1rem 1.2rem; margin: 1.4rem 0; }
+  .warn strong { color: #f85149; }
   h1 { font-size: 2rem; margin-bottom: 0.2rem; }
   .tag { color: #8b949e; margin-top: 0; }
   .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px;
@@ -38,6 +41,15 @@
     <span class="badge">Linux 3.5</span>
     <span class="badge">EFL / Edje</span>
   </p>
+
+  <div class="warn">
+    <strong>⚠️ RISK DISCLAIMER</strong> — Flashing custom firmware can
+    <strong>permanently damage your camera</strong>, void your warranty, and
+    destroy data. By downloading or flashing anything from this project you
+    accept all risks described in the
+    <a href="https://github.com/kadalluttu/nx300m-companion/blob/main/DISCLAIMER.md">full disclaimer</a>.
+    If you do not accept these terms, do not use this software.
+  </div>
 
   <div class="card">
     <h2>🎞️ In-camera 3D LUT developer</h2>

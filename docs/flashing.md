@@ -1,5 +1,11 @@
 # Flashing the NX300M
 
+> ⚠️ **Risk disclaimer** — flashing custom firmware can permanently damage
+> your camera, void your warranty, and destroy data. **By flashing, you
+> accept all risks** described in [DISCLAIMER.md](DISCLAIMER.md). Back up
+> your SD card first, charge the battery fully, and read the recovery
+> options below before you start.
+
 How to flash stock or modified firmware. Everything runs from the camera's
 own menu — no cables needed.
 

@@ -1,5 +1,12 @@
 # NX300M Companion — Samsung NX300M Custom Firmware Toolkit
 
+> ### ⚠️ READ FIRST — RISK DISCLAIMER
+> Flashing custom firmware can **permanently damage your camera**, void your
+> warranty, and destroy data. By downloading or flashing anything from this
+> repository **you accept all risks described in
+> [DISCLAIMER.md](DISCLAIMER.md)**. If you do not accept these terms, do not
+> use this software.
+
 Tools, mods and color-science for the **Samsung NX300M** mirrorless camera
 (DRIMeIV, Tizen 1.0-based Linux), built on the
 [samsung-nx-hacks](https://github.com/ge0rg/samsung-nx-hacks) knowledge base.
