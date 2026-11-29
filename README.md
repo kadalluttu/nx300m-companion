@@ -40,6 +40,7 @@ and extract it **straight to the SD card root** (or copy the files from
 autoexec.sh    boot hook: starts everything below
 inetd.conf     telnet (:23) + ftp (:21) services
 lutwatch.sh    the auto-grading daemon
+picker-launch.sh + lutpicker   on-camera LUT picker (double-press TRASH)
 luts/          the 8 film .cube looks (velvia, provia, astia, …)
 nxlut          LUT developer binary   ┐ optional with our custom
 hello          demo GUI app binary    ┘ firmware (baked in) —
@@ -64,8 +65,8 @@ DCIM/100PHOTO/SAM_0001_LUT.jpg    ← graded with the active look
 
 | Task | How |
 |---|---|
-| **Switch the active look** | Edit `LUT=` in `lutwatch.sh` on the card (any text editor), reboot. Default: `velvia`. |
-| **Use your own LUTs** | Drop any `.cube` (Resolve, Filmconvert, …) into `luts/`, point `LUT=` at it |
+| **Switch the active look** | **Double-press the TRASH button** (shooting mode) → on-camera picker → tap a look. Or edit `luts/ACTIVE` on the card. Default: `velvia`. |
+| **Use your own LUTs** | Drop any `.cube` (Resolve, Filmconvert, …) into `luts/` — it appears in the picker automatically |
 | **Root shell** | Connect the camera to Wi-Fi, then `telnet <camera-ip>` (port 23, root, no password) |
 | **Grade manually** | `nxlut photo.jpg luts/acros.cube out.jpg` or `nxlut <folder> luts/acros.cube` (batch) via telnet |
 | **File access** | FTP on port 21, or pull the SD card |

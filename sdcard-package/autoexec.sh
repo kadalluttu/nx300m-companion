@@ -10,8 +10,12 @@ mkdir -p /dev/pts
 mount -t devpts none /dev/pts
 inetd /mnt/mmc/inetd.conf
 
-# LUT auto-developer: grades new photos with luts/warm_film.cube
+# LUT auto-developer: grades new photos with the active look
+# (switch on-camera: double-press TRASH -> LUT picker)
 /mnt/mmc/lutwatch.sh &
+
+# LUT picker trigger daemon (double-press TRASH)
+/mnt/mmc/picker-launch.sh &
 
 # launch the companion EFL app on the camera display
 # (SD-card copy wins; custom-firmware copy at /usr/bin/nxhello as fallback)

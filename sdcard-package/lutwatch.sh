@@ -4,7 +4,13 @@
 # Configure: put .cube files in /mnt/mmc/luts/ and select one below.
 
 DCIM=${DCIM:-/mnt/mmc/DCIM}
-LUT=${LUT:-/mnt/mmc/luts/velvia.cube}
+# Active look: env override wins, then the ACTIVE file (written by the
+# on-camera LUT picker — double-press TRASH), then the velvia default.
+ACTIVE_F=/mnt/mmc/luts/ACTIVE
+if [ -z "$LUT" ]; then
+    LUT=/mnt/mmc/luts/velvia.cube
+    [ -f "$ACTIVE_F" ] && LUT=$(cat "$ACTIVE_F")
+fi
 STAMP=/tmp/.lutstamp
 QUALITY=95
 
