@@ -8,16 +8,6 @@
 static Evas_Object *g_lbl, *g_btn, *g_bg;
 
 static void
-_btn_cb(void *data, Evas_Object *obj, void *ev)
-{
-   Evas_Object *lbl = data;
-   static int count = 0;
-   char buf[64];
-   snprintf(buf, sizeof(buf), "Pressed %d times!", ++count);
-   elm_object_text_set(lbl, buf);
-}
-
-static void
 _win_del_cb(void *data, Evas_Object *obj, void *ev)
 {
    elm_exit();
@@ -28,6 +18,22 @@ _autokill_cb(void *data)
 {
    elm_exit();
    return ECORE_CALLBACK_CANCEL;
+}
+
+/* production auto-close (default 10s, NX_AUTOCLOSE=seconds, 0=stay) —
+   without a window manager, an unclosable window would block the camera */
+static Eina_Bool
+_autoclose_cb(void *data)
+{
+   fprintf(stderr, "autoclose fired\n");
+   elm_exit();
+   return ECORE_CALLBACK_CANCEL;
+}
+
+static void
+_close_cb(void *data, Evas_Object *obj, void *ev)
+{
+   elm_exit();
 }
 
 static Eina_Bool
@@ -87,6 +93,17 @@ elm_main(int argc, char **argv)
    if (getenv("NX_AUTOKILL"))
      ecore_timer_add(3.0, _autokill_cb, NULL);
 
+   /* production auto-close: default 10s so the demo never blocks the camera
+      (NX_AUTOCLOSE=seconds overrides, 0 = stay until Close) */
+   if (!getenv("NX_AUTOKILL"))
+     {
+        double t = 10.0;
+        const char *e = getenv("NX_AUTOCLOSE");
+        if (e) t = atof(e);
+        if (t > 0)
+          ecore_timer_add(t, _autoclose_cb, NULL);
+     }
+
    win = elm_win_add(NULL, "nx-hello", ELM_WIN_BASIC);
    if (getenv("NX_SHOT"))
      ecore_timer_add(2.5, _shot_cb, win);
@@ -117,8 +134,8 @@ elm_main(int argc, char **argv)
    evas_object_show(lbl);
 
    btn = elm_button_add(box); g_btn = btn;
-   elm_object_text_set(btn, "Press me");
-   evas_object_smart_callback_add(btn, "clicked", _btn_cb, lbl);
+   elm_object_text_set(btn, "Close");
+   evas_object_smart_callback_add(btn, "clicked", _close_cb, NULL);
    evas_object_size_hint_weight_set(btn, EVAS_HINT_EXPAND, 0.0);
    elm_box_pack_end(box, btn);
    evas_object_show(btn);
