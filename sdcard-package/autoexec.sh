@@ -14,11 +14,14 @@ inetd /mnt/mmc/inetd.conf
 /mnt/mmc/lutwatch.sh &
 
 # launch the companion EFL app on the camera display
+# (SD-card copy wins; custom-firmware copy at /usr/bin/nxhello as fallback)
 (
   sleep 12   # wait for X + di-camera-app to come up
   export DISPLAY=:0
   export ELM_THEME=tizen-hd
-  /mnt/mmc/hello &
+  HELLO=/mnt/mmc/hello
+  [ -x "$HELLO" ] || HELLO=/usr/bin/nxhello
+  "$HELLO" &
 ) &
 
 (sleep 30; netstat -npa >> $FN) &

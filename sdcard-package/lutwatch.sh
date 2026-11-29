@@ -8,6 +8,13 @@ LUT=${LUT:-/mnt/mmc/luts/velvia.cube}
 STAMP=/tmp/.lutstamp
 QUALITY=95
 
+# nxlut binary: SD-card copy wins, else the custom-firmware copy
+NXLUT=/mnt/mmc/nxlut
+[ -x "$NXLUT" ] || NXLUT=/usr/bin/nxlut
+
+# LUT file: card luts/ wins, else the custom-firmware LUT library
+[ -f "$LUT" ] || LUT=/usr/share/nx300m-companion/luts/velvia.cube
+
 # first run: don't grade the whole card, just mark existing files
 [ -f "$STAMP" ] || touch "$STAMP"
 
@@ -19,7 +26,7 @@ while true; do
             # skip files still being written (< 5s old)
             age=$(( $(date +%s) - $(stat -c %Y "$f" 2>/dev/null || echo 0) ))
             [ "$age" -lt 5 ] && continue
-            /mnt/mmc/nxlut "$f" "$LUT" "$d/${b}_LUT.jpg" -q $QUALITY >> /mnt/mmc/lut.log 2>&1
+            "$NXLUT" "$f" "$LUT" "$d/${b}_LUT.jpg" -q $QUALITY >> /mnt/mmc/lut.log 2>&1
         done
         touch "$STAMP"
     fi
