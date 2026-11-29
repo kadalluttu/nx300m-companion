@@ -48,7 +48,12 @@ Burst (5 MP) mode records JPEG only.
 PC tools that work today with NX300M output: darktable (RAW merge),
 Hugin `align_image_stack`, Sequator (Windows, handheld night).
 
-## NxStack — on-camera design (planned)
+## NxStack — on-camera design (Phase 2, reference validated)
+
+**Phase 1 complete** — the PC reference implementation is validated
+([nxstack/](../nxstack/)): 6/6 checks green, 41% noise reduction at 5 MP with
+tile alignment (8-frame handheld burst, ±8 px + ±0.3°), 2.17× in-memory
+reduction vs the 2.83× theoretical bound (deficit = JPEG pipeline floor).
 
 1. **Path**: 5 MP × 30 JPEG burst — the only mode with enough frames that fits
    camera RAM/CPU

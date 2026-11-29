@@ -97,6 +97,12 @@ Cross-compiles against Samsung's own OSS libs: [`hello-efl/README.md`](hello-efl
 Everything that makes the camera *do* things at boot (see Quick start step 2).
 Full usage notes: [`sdcard-package/README.txt`](sdcard-package/README.txt)
 
+### 🌙 `nxstack/` — multi-frame night mode (PC reference)
+Phone-style burst stacking, validated against synthetic ground truth:
+phase-correlation alignment (global + tile modes), linear-light merging,
+the HDR+ underexposure trick. **41% noise reduction on 5 MP handheld
+bursts.** Port to C on the camera is the next phase.
+
 ### 📚 `docs/` — full project documentation
 - **[firmware-analysis.md](docs/firmware-analysis.md)** — SLP container format
   (headers, JAMCRC, magic table), verified partition tables, UBI geometry,
