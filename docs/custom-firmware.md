@@ -50,3 +50,15 @@ partitions yields a **byte-identical** image.
 Same as any firmware: rename to `nx300m.bin`, exFAT SD root, Menu → Settings →
 Device Information → Firmware Update → Body Firmware Update. See
 [flashing.md](flashing.md). Recovery paths (vImage + dnloader) unchanged.
+
+## Build 1.0 — verified reference build (2026-11-29)
+
+| Property | Value |
+|---|---|
+| File | `nx300m-companion-1.15.bin` (see the [firmware release](https://github.com/kadalluttu/nx300m-companion/releases/tag/firmware)) |
+| Size | 337,431,656 bytes = 2513 PEBs |
+| SHA-256 | `0974c1b06efef18f5e1ba88e36ce8bc16a0559cc61ed865f636a49074e04937e` |
+| Rootfs | 13,723 files (MFW 13,712 + nxlut + nxhello + 8 LUTs + VERSION) |
+| Checks | all 5 green: container CRCs · stock-partition byte-match · superblock (LZO, 2513 < 2891 PEBs) · rootfs roundtrip (tools + modes) · baked-nxlut qemu smoke test |
+
+The exact scripts: [`custom-firmware/`](../custom-firmware/).

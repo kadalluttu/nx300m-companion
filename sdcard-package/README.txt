@@ -26,3 +26,8 @@ Available LUTs (luts/ directory, approximations from film-stock character):
   eterna          - flat cinema look (best for video frames)
   warm_film       - warm fade recipe
 Switch the active look: edit LUT= in lutwatch.sh (default: velvia).
+
+NOTE — custom firmware (nx300m-companion-1.15.bin):
+If you flash our custom firmware build, nxlut, nxhello and the 8 LUTs are
+ALREADY IN THE CAMERA (/usr/bin, /usr/share/nx300m-companion/). The SD card
+then only needs autoexec.sh + inetd.conf + lutwatch.sh (configuration).

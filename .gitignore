@@ -6,6 +6,13 @@
 *.raw
 # OSS source tarball
 oss-source*
+# Custom firmware build state (fakeroot state, staging, outputs)
+fs-state.db
+verify-state.db
+verify-out/
+staging/
+ubifs.img
+platform-custom.img
 # Build artifacts (compiled binaries only — not the source directories!)
 hello-efl/hello
 nxlut/nxlut
