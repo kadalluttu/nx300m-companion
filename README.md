@@ -59,6 +59,9 @@ via `DISPLAY=:0` — buttons, labels, your own UI, without touching the firmware
   film-LUT recipes with measured results
 - **[gui-development.md](docs/gui-development.md)** — four ways to add
   features to the camera GUI, Edje theme decompile/recompile workflow
+- **[low-light-stacking.md](docs/low-light-stacking.md)** — phone-style
+  multi-frame noise reduction: JPEG vs RAW burst paths (verified specs),
+  the tripod loophole, and the NxStack on-camera design
 - Render proofs: hello app + LUT contact sheet
 
 
