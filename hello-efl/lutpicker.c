@@ -28,7 +28,7 @@ static char g_dir[512];
 static char *g_paths[MAX_LUTS];   /* full paths */
 static int   g_n = 0;
 static char  g_active_name[128];   /* basename of active .cube */
-static Evas_Object *g_status;
+static Evas_Object *g_title;       /* overlay: title + "Applied" feedback */
 
 /* "classic_chrome" -> "Classic Chrome" */
 static void
@@ -167,7 +167,7 @@ apply_look(const char *path)
    prettify(base_name(path), pretty, sizeof(pretty));
    char msg[320];
    snprintf(msg, sizeof(msg), "Applied: %s", pretty);
-   elm_object_text_set(g_status, msg);
+   evas_object_text_text_set(g_title, msg);
 }
 
 static Eina_Bool
@@ -188,6 +188,23 @@ static void
 _close_cb(void *data, Evas_Object *obj, void *ev)
 {
    elm_exit();
+}
+
+/* plain canvas text as a FIXED-POSITION overlay — elm_box in elementary 1.0
+   does not lay out raw evas objects (verified), but absolute positioning
+   renders perfectly. elm_label is unusable on dark UI: its theme carries a
+   white panel and color markup is unsupported. */
+static Evas_Object *
+text_overlay(Evas_Object *win, const char *text, int size, int x, int y)
+{
+   Evas_Object *t = evas_object_text_add(evas_object_evas_get(win));
+   evas_object_text_font_set(t, "HelveticaNeue", size);
+   evas_object_text_text_set(t, text);
+   evas_object_color_set(t, 255, 255, 255, 255);
+   evas_object_move(t, x, y);
+   evas_object_raise(t);
+   evas_object_show(t);
+   return t;
 }
 
 static Eina_Bool
@@ -232,7 +249,7 @@ _autoclose_cb(void *data)
 EAPI_MAIN int
 elm_main(int argc, char **argv)
 {
-   Evas_Object *win, *box, *lbl, *btn;
+   Evas_Object *win, *box, *btn;
 
    if (!find_dir())
      {
@@ -263,24 +280,31 @@ elm_main(int argc, char **argv)
    elm_win_autodel_set(win, EINA_TRUE);
    evas_object_smart_callback_add(win, "delete,request", _close_cb, NULL);
 
+   /* window-filling dark background FIRST (resize objects stack in add
+      order — box must come after so buttons sit above it) */
+   Evas_Object *bg = evas_object_rectangle_add(evas_object_evas_get(win));
+   evas_object_color_set(bg, 16, 16, 16, 255);
+   elm_win_resize_object_add(win, bg);
+   evas_object_show(bg);
+
    box = elm_box_add(win);
    elm_box_horizontal_set(box, EINA_FALSE);
    evas_object_size_hint_weight_set(box, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
    elm_win_resize_object_add(win, box);
    evas_object_show(box);
 
-   Evas_Object *bg = evas_object_rectangle_add(evas_object_evas_get(win));
-   evas_object_color_set(bg, 255, 255, 255, 255);
-   evas_object_size_hint_weight_set(bg, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
-   evas_object_size_hint_align_set(bg, EVAS_HINT_FILL, EVAS_HINT_FILL);
-   elm_box_pack_end(box, bg);
-   evas_object_show(bg);
+   /* top spacer: reserves the title strip AND enforces the window min width
+      (raw evas objects don't get box slots — the overlay is absolutely
+      positioned, the box just keeps its buttons below that strip) */
+   Evas_Object *pad_top = evas_object_rectangle_add(evas_object_evas_get(win));
+   evas_object_color_set(pad_top, 0, 0, 0, 0);
+   evas_object_size_hint_min_set(pad_top, 420, 60);
+   evas_object_size_hint_weight_set(pad_top, EVAS_HINT_EXPAND, 0.0);
+   evas_object_size_hint_align_set(pad_top, EVAS_HINT_FILL, 0.0);
+   elm_box_pack_end(box, pad_top);
+   evas_object_show(pad_top);
 
-   lbl = elm_label_add(box);
-   elm_object_text_set(lbl, "Pick a look:");
-   evas_object_size_hint_weight_set(lbl, EVAS_HINT_EXPAND, 0.0);
-   elm_box_pack_end(box, lbl);
-   evas_object_show(lbl);
+   g_title = text_overlay(win, "Pick a look:", 28, 24, 14);
 
    /* 2-column grid of look buttons (buttons are the proven-reliable widget
       with tizen-hd; elm_list rendered empty). Screen is 800x480 -> keep the
@@ -318,11 +342,7 @@ elm_main(int argc, char **argv)
           }
      }
 
-   g_status = elm_label_add(box);
-   elm_object_text_set(g_status, " ");
-   evas_object_size_hint_weight_set(g_status, EVAS_HINT_EXPAND, 0.0);
-   elm_box_pack_end(box, g_status);
-   evas_object_show(g_status);
+   /* status feedback lives in the title overlay ("Applied: …") */
 
    btn = elm_button_add(box);
    elm_object_text_set(btn, "Close");
