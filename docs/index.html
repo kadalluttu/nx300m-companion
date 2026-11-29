@@ -52,6 +52,34 @@
   </div>
 
   <div class="card">
+    <h2>🚀 Quick start — 3 steps</h2>
+    <p><strong>The firmware enables code execution. The SD package is the
+    workflow.</strong> The flash alone doesn't start anything —
+    <code>autoexec.sh</code> on the SD card is what activates the LUT watcher,
+    root shell and demo app at boot.</p>
+    <p>
+      <strong>1️⃣ Flash</strong> (one-time) — download the
+      <a href="https://github.com/kadalluttu/nx300m-companion/releases/tag/firmware">custom firmware</a>,
+      rename to <code>nx300m.bin</code>, copy to an exFAT SD card, then
+      Menu → Settings → Device Information → Firmware Update.
+      Full guide: <a href="https://github.com/kadalluttu/nx300m-companion/blob/main/docs/flashing.md">flashing.md</a>.<br>
+      <strong>2️⃣ Copy the SD package</strong> — everything from
+      <a href="https://github.com/kadalluttu/nx300m-companion/tree/main/sdcard-package"><code>sdcard-package/</code></a>
+      to the card root: <code>autoexec.sh</code>, <code>inetd.conf</code>,
+      <code>lutwatch.sh</code>, <code>luts/</code> (8 looks),
+      <code>nxlut</code>, <code>hello</code>.<br>
+      <strong>3️⃣ Shoot</strong> — every new photo gets a graded sibling
+      <code>*_LUT.jpg</code> within ~15 s. Originals are never modified.
+      The demo app appears on screen ~12 s after boot.
+    </p>
+    <p>Day-to-day: switch looks by editing <code>LUT=</code> in
+    <code>lutwatch.sh</code>; drop any commercial <code>.cube</code> into
+    <code>luts/</code>; root shell via <code>telnet &lt;camera-ip&gt;</code>
+    once Wi-Fi is up. Full usage:
+    <a href="https://github.com/kadalluttu/nx300m-companion/blob/main/sdcard-package/README.txt">sdcard-package/README.txt</a>.</p>
+  </div>
+
+  <div class="card">
     <h2>🎞️ In-camera 3D LUT developer</h2>
     <p><code>nxlut</code> applies industry-standard <code>.cube</code> LUTs to JPEG
     photos <strong>on the camera</strong> — film simulations and graded looks with
@@ -72,8 +100,11 @@
   <div class="grid">
     <div class="card">
       <h2>💾 SD-card package</h2>
-      <p><code>autoexec.sh</code> boot hook, auto-LUT watcher, telnet/FTP root
-      access — everything runs from the SD card after a one-time firmware flash.</p>
+      <p>The runtime workflow (see Quick start above):
+      <code>autoexec.sh</code> boot hook, <code>lutwatch.sh</code> auto-LUT
+      daemon, <code>inetd.conf</code> telnet/FTP root access, 8 film
+      <code>.cube</code> looks. Everything runs from the SD card — no
+      re-flashing to update scripts or LUTs.</p>
     </div>
     <div class="card">
       <h2>📚 Source &amp; docs</h2>
