@@ -32,8 +32,9 @@ Two one-time pieces, then it's fully automatic:
 
 ### 2️⃣ Copy the SD package to the card (one-time, 1 min)
 
-Copy **everything from [`sdcard-package/`](sdcard-package/) to the SD card
-root**:
+Download **[sdcard-package.zip](https://github.com/kadalluttu/nx300m-companion/releases/download/firmware/sdcard-package.zip)**
+and extract it **straight to the SD card root** (or copy the files from
+[`sdcard-package/`](sdcard-package/) manually):
 
 ```
 autoexec.sh    boot hook: starts everything below
