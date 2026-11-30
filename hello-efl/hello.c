@@ -1,11 +1,15 @@
-// NX300M companion EFL app — hello world
+// NX300M companion EFL app — hello world + package version stamp
 // Compile: cross ARM softfp, links against camera's own EFL (elementary 1.0.99)
+// The version line is the on-camera package check: bump PKG_VERSION with
+// EVERY sdcard-package.zip release so a stale card is visible at a glance.
 #include <Elementary.h>
 #include <Ecore_Evas.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-static Evas_Object *g_lbl, *g_btn, *g_bg;
+#define PKG_VERSION "package v8 (2026-11-30)"
+
+static Evas_Object *g_lbl, *g_btn, *g_bg, *g_ver;
 
 static void
 _win_del_cb(void *data, Evas_Object *obj, void *ev)
@@ -87,7 +91,7 @@ _shot_cb(void *data)
 EAPI_MAIN int
 elm_main(int argc, char **argv)
 {
-   Evas_Object *win, *box, *lbl, *btn;
+   Evas_Object *win, *box, *lbl, *ver, *btn;
 
    /* headless test mode: exit cleanly after 3s */
    if (getenv("NX_AUTOKILL"))
@@ -132,6 +136,13 @@ elm_main(int argc, char **argv)
    evas_object_size_hint_align_set(lbl, EVAS_HINT_FILL, 0.5);
    elm_box_pack_end(box, lbl);
    evas_object_show(lbl);
+
+   ver = elm_label_add(box); g_ver = ver;
+   elm_object_text_set(ver, PKG_VERSION);
+   evas_object_size_hint_weight_set(ver, EVAS_HINT_EXPAND, 0.0);
+   evas_object_size_hint_align_set(ver, EVAS_HINT_FILL, 0.5);
+   elm_box_pack_end(box, ver);
+   evas_object_show(ver);
 
    btn = elm_button_add(box); g_btn = btn;
    elm_object_text_set(btn, "Close");

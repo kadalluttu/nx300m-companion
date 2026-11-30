@@ -1,5 +1,9 @@
 NX300M SD card package (copy these files to the SD card root)
 ==============================================================
+PACKAGE VERSION: v8 (2026-11-30) - also shown on the hello app at boot
+Old cards are easy to spot: the hello screen shows no version line.
+v8 = auto night mode | v7 = nxstack manual | v5+ = photo grading works
+(v4 and older have the .JPG-case bug: no *_LUT.jpg siblings appear)
 
 autoexec.sh     - runs at boot (requires MFW firmware or stock 1.10)
 inetd.conf      - telnet (port 23, root) + ftpd (port 21)
