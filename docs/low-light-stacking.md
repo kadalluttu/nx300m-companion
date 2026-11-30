@@ -60,8 +60,12 @@ commit `5d43ed0`) runs on the camera with zero new dependencies: fidelity
 4/4 vs the reference and it beats it (border-replicate shifting + full-res
 center-crop correlation): 5 MP global 5.05 vs Python tiles 5.15;
 handheld 4.15 vs 5.47; shift-only at the tripod floor; 14 s for 8×5 MP
-frames under qemu. Remaining: Phase 3 on-camera integration (burst
-auto-detection / trigger).
+frames under qemu.
+
+**Phase 3 complete** — automatic stacking: the `stackwatch` daemon detects
+5 MP bursts on the card and merges each into `<first-frame>_STACK.jpg`
+(10/10 validated in [tests/test-stackwatch.sh](../tests/test-stackwatch.sh),
+including the real ARM binary end-to-end under qemu).
 
 1. **Path**: 5 MP × 30 JPEG burst — the only mode with enough frames that fits
    camera RAM/CPU

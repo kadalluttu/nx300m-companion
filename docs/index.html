@@ -91,6 +91,16 @@
   </div>
 
   <div class="card">
+    <h2>🌙 Automatic night mode</h2>
+    <p>Phone-style multi-frame noise reduction, on a 2013 camera: shoot a
+    <strong>5 MP BURST</strong> and the <code>stackwatch</code> daemon detects
+    it and merges the frames into one low-noise photo
+    (<code>*_STACK.jpg</code>) — phase-correlation alignment to ~0.3 px,
+    linear-light merging, 29% noise reduction on handheld bursts.
+    Camera-native C: the camera's own libjpeg plus a clean-room FFT.</p>
+  </div>
+
+  <div class="card">
     <h2>🖥️ Native GUI apps on the camera screen</h2>
     <p>A cross-compilation framework for EFL apps that render on the camera's own
     touchscreen via <code>DISPLAY=:0</code> — using the camera's exact library

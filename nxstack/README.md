@@ -111,8 +111,22 @@ truth within ~0.3 px. Runtime: **14 s for 8×5 MP frames under qemu**
 Build: `./build.sh nxstack.c nxstack` (cross ARM softfp + NEON, imagedev
 sysroot). Run: `./nxstack burst_dir/ -o merged.jpg --mode global [--ev -2]`.
 
-## Phase 3 (next)
+## Phase 3 — automatic on-camera stacking (COMPLETE)
 
-On-camera integration: package the binary with the SD card workflow and a
-trigger (auto-detect 5 MP burst sequences like the LUT watcher, or a key
-combo), plus a tiles-mode port if the CPU budget allows.
+`stackwatch.sh` daemon (started by `autoexec.sh`): detects 5 MP burst
+frames landing on the card (2736×1824 is a burst-only size on the NX300M),
+groups them with the age-guard retry pattern, and merges each completed
+burst into `<first-frame>_STACK.jpg` at `nice 19`. 3–30 frames per burst;
+singles and short groups untouched. Validated 10/10
+([tests/test-stackwatch.sh](../tests/test-stackwatch.sh)), including a
+capstone run of this exact ARM binary under qemu driven end-to-end by the
+daemon. Manual control stays available from the root shell.
+
+## Known limits / future
+
+- Stacking ~30-frame bursts on the real Cortex-A9 will take longer than
+  the qemu estimate — measure on hardware (stack.log timestamps it)
+- ~216 MB RAM at 5 MP — fits the 512 MB camera, but stacks run one at a
+  time and niced
+- tiles mode (Python-validated) not ported — global alignment already
+  beats the Python tiles numbers at 5 MP
