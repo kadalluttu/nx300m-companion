@@ -82,8 +82,37 @@ state; tiles later if it fits the CPU budget).
 - At 5 MP the tile mode pulls clearly ahead of global (bigger tiles
   correlate more reliably) — exactly where the camera needs it
 
-## Phase 2 (next)
+## Phase 2 — the C port (COMPLETE for tripod+global+HDR+)
 
-Port to C for the camera: libjpeg decode → fixed-point sRGB↔linear →
-phase correlation on grayscale downscale (512 px) + integer-shift accumulate
-→ same modes, `NxStack` daemon triggered like the LUT picker.
+`nxstack.c` — same algorithm, camera-native dependencies only (the camera's
+own libjpeg + libm, no FFT library: clean-room radix-2 FFT). Differences
+from the Python reference, both improvements found by the fidelity tests:
+**border-replicate** sub-pixel shifting (the reference's `np.roll` wrap
+smears edge content into the merge) and phase correlation on a
+**power-of-two center crop at full resolution** (direct full-res shifts,
+no scaling round trip).
+
+Fidelity (`test-c-port.sh`, same synthetic bursts as the Python validation
+— C must match ±0.4 or beat the reference):
+
+| Configuration | Python | **C** | single |
+|---|---:|---:|---:|
+| tripod burst | 3.71 | **3.59** | 7.20 |
+| shift-only burst, global | 4.90 | **3.55** (≈ tripod floor) | 7.22 |
+| handheld ±8px±0.3°, global | 5.47 | **4.15** | 7.17 |
+| HDR+ −2EV, global | 6.55 | **5.15** | 7.16 |
+| **5 MP handheld, global** | 5.92 (tiles: 5.15) | **5.05** | 7.07 |
+
+The C global mode at 5 MP beats the Python *tiles* mode: 29% noise
+reduction vs single, 8 frames. Detected shifts track the injected ground
+truth within ~0.3 px. Runtime: **14 s for 8×5 MP frames under qemu**
+(TCG emulation — real Cortex-A9 will differ; measure on hardware).
+
+Build: `./build.sh nxstack.c nxstack` (cross ARM softfp + NEON, imagedev
+sysroot). Run: `./nxstack burst_dir/ -o merged.jpg --mode global [--ev -2]`.
+
+## Phase 3 (next)
+
+On-camera integration: package the binary with the SD card workflow and a
+trigger (auto-detect 5 MP burst sequences like the LUT watcher, or a key
+combo), plus a tiles-mode port if the CPU budget allows.
