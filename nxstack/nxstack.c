@@ -32,6 +32,40 @@
 #define M_PI 3.14159265358979323846
 #endif
 
+/* ---------- JPEG header size probe (burst detection helper) ---------- */
+
+/* parse SOFn for dimensions; returns 0 on success */
+static int
+jpeg_size(const char *path, int *w, int *h)
+{
+    FILE *f = fopen(path, "rb");
+    if (!f) return -1;
+    unsigned char b[4];
+    if (fread(b, 1, 2, f) != 2 || b[0] != 0xFF || b[1] != 0xD8) {
+        fclose(f);
+        return -1;
+    }
+    for (;;) {
+        if (fread(b, 1, 2, f) != 2 || b[0] != 0xFF) { fclose(f); return -1; }
+        unsigned char m = b[1];
+        if (m == 0xD8 || m == 0x01 || (m >= 0xD0 && m <= 0xD7)) continue; /* no len */
+        if (fread(b, 1, 2, f) != 2) { fclose(f); return -1; }
+        int len = (b[0] << 8) | b[1];
+        if (len < 2) { fclose(f); return -1; }
+        /* SOF0..SOF15 except DHT(C4) JPG(C8) DAC(CC) */
+        if (m >= 0xC0 && m <= 0xCF && m != 0xC4 && m != 0xC8 && m != 0xCC) {
+            unsigned char sof[7];
+            if (fread(sof, 1, 7, f) != 7) { fclose(f); return -1; }
+            *h = (sof[1] << 8) | sof[2];
+            *w = (sof[3] << 8) | sof[4];
+            fclose(f);
+            return 0;
+        }
+        if (m == 0xDA) { fclose(f); return -1; }  /* hit the scan data */
+        if (fseek(f, len - 2, SEEK_CUR)) { fclose(f); return -1; }
+    }
+}
+
 /* ---------- sRGB <-> linear ---------- */
 
 static float g_srgb2lin[256];      /* uint8 -> linear float */
@@ -388,6 +422,14 @@ collect(const char *dir, char ***out_paths, int *out_n)
 int
 main(int argc, char **argv)
 {
+    /* burst-detection helper for stackwatch: print WxH of one JPEG */
+    if (argc == 3 && !strcmp(argv[1], "--size")) {
+        int w, h;
+        if (jpeg_size(argv[2], &w, &h)) return 1;
+        printf("%dx%d\n", w, h);
+        return 0;
+    }
+
     const char *out = "merged.jpg";
     const char *mode = "global";
     float ev = 0.0f;
