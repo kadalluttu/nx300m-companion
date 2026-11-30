@@ -125,6 +125,23 @@ Details: [nxstack/README.md](nxstack/README.md)
   the tripod loophole, and the NxStack on-camera design
 - Render proofs: hello app + LUT contact sheet
 
+### 🧪 `tests/` — the validation suite
+Four scripts, ~30 checks, all runnable without a camera (the binary
+tests use the qemu emulation setup from
+[toolchain.md](docs/toolchain.md)):
+
+- `test-lutwatch.sh` — the auto-grading daemon end-to-end (extension
+  cases, the age-guard retry race, idempotency, ACTIVE switching)
+- `test-picker-launch.sh` — the TRASH double-press trigger parsing
+- `test-picker-nxlut-package.sh` — picker matrix, all 8 LUTs on a real
+  JPEG, package integrity
+- `test-stackwatch.sh` — auto night mode: burst grouping, young-file
+  retry, and a capstone run of the real ARM binary under qemu
+
+Details: [tests/README.md](tests/README.md). Every package release is
+validated here before shipping — these suites caught 6 real bugs
+pre-release.
+
 ## How it works
 
 - **Camera**: Samsung NX300M — DRIMeIV (ARMv7 softfp, NEON), Linux 3.5.0,
