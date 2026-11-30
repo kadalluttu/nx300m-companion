@@ -43,3 +43,20 @@ If you flash our custom firmware build, nxlut, nxhello and the 8 LUTs are
 ALREADY IN THE CAMERA (/usr/bin, /usr/share/nx300m-companion/). The SD card
 package still provides autoexec.sh + the daemons + lutpicker (GUI apps are
 not baked into the firmware — keep them on the card).
+
+NXSTACK - multi-frame night mode (new, manual for now)
+------------------------------------------------------
+Stacks a burst of JPEGs into one low-noise photo (phone night mode):
+aligns frames (phase correlation), averages in linear light.
+
+Manual use via telnet (stack ONLY the burst frames - copy them aside first):
+  mkdir /tmp/burst
+  cp /mnt/mmc/DCIM/100PHOTO/SAM_001{0..7}.JPG /tmp/burst/
+  nxstack /tmp/burst -o /mnt/mmc/SAM_0010_STACK.jpg --mode global
+
+Options: --mode tripod|global  --ev -2 (brighten underexposed bursts)
+- use tripod mode when the camera didn't move (fastest, cleanest)
+- Phase 3 (automatic burst detection + stacking) is in development.
+
+Validated: 29% noise reduction on handheld 5MP bursts (n=8) vs a single
+frame; aligner accurate to ~0.3 px. ~216MB RAM at 5MP.

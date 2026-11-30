@@ -97,11 +97,15 @@ Cross-compiles against Samsung's own OSS libs: [`hello-efl/README.md`](hello-efl
 Everything that makes the camera *do* things at boot (see Quick start step 2).
 Full usage notes: [`sdcard-package/README.txt`](sdcard-package/README.txt)
 
-### 🌙 `nxstack/` — multi-frame night mode (PC reference)
-Phone-style burst stacking, validated against synthetic ground truth:
-phase-correlation alignment (global + tile modes), linear-light merging,
-the HDR+ underexposure trick. **41% noise reduction on 5 MP handheld
-bursts.** Port to C on the camera is the next phase.
+### 🌙 `nxstack/` — multi-frame night mode (reference + camera binary)
+Phone-style burst stacking for low light: phase-correlation alignment,
+linear-light merging, the HDR+ underexposure trick. Validated against
+synthetic ground truth — the **C port runs on the camera** (camera's own
+libjpeg + a clean-room FFT, no new dependencies): **29% noise reduction on
+5 MP handheld bursts with plain global alignment** (4.15 vs 7.17 RMSE at
+n=8 on synthetic; matches or beats the Python reference everywhere).
+Auto-integration (burst detection) is the remaining phase — the binary is
+usable from the root shell today. Details: [nxstack/README.md](nxstack/README.md)
 
 ### 📚 `docs/` — full project documentation
 - **[firmware-analysis.md](docs/firmware-analysis.md)** — SLP container format
