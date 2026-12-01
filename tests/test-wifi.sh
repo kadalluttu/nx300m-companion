@@ -79,7 +79,19 @@ rm -f "$T/wpa_fail"
 printf 'SSID=OpenNet\n' > "$T/mnt/wifi.conf"
 "$T/wifi.sh"
 check "open network uses key_mgmt=NONE" "$(grep -c 'key_mgmt=NONE' "$T/tmp/wpa_supplicant.conf")" "1"
-check "defaults to agent host announcement" "$(grep -c ' 172.28.8.132' "$T/ping.log")" "1"
+check "defaults to agent host announcement" "$(grep -c ' 192.168.1.131' "$T/ping.log")" "1"
+
+# --- case 5: shipped placeholder conf -> skip with hint, no wifi work
+printf 'SSID=YourNetworkName\nPASS=YourWifiPassword\nPING=192.168.1.131\n' > "$T/mnt/wifi.conf"
+rm -f "$T/supplicant.log" "$T/dhcp.log" "$T/kill.log"
+"$T/wifi.sh"
+check "placeholder conf logs SKIPPED hint" "$(grep -c 'SKIPPED: wifi.conf is not configured' "$T/mnt/wifi.log")" "1"
+check "placeholder conf does no wifi work" "$([ -f "$T/supplicant.log" ] || [ -f "$T/dhcp.log" ] || [ -f "$T/kill.log" ] && echo yes || echo no)" "no"
+
+# --- case 6: SSID edited but PASS still placeholder -> skip with hint
+printf 'SSID=RealNet\nPASS=YourWifiPassword\n' > "$T/mnt/wifi.conf"
+"$T/wifi.sh"
+check "half-edited conf also skipped" "$(grep -c 'SKIPPED' "$T/mnt/wifi.log")" "2"
 
 echo "=== RESULT: $PASS passed, $FAIL failed ==="
 [ $FAIL -eq 0 ]

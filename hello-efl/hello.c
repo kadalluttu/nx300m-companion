@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define PKG_VERSION "package v10 (2026-11-30)"
+#define PKG_VERSION "package v11 (2026-11-30)"
 
 static Evas_Object *g_lbl, *g_btn, *g_bg, *g_ver;
 

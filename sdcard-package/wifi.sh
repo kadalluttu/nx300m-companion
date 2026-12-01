@@ -8,11 +8,12 @@
 # associates with YOUR network, gets an IP, and pings the agent host
 # so it can be found via ARP.
 #
-# Setup: create /mnt/mmc/wifi.conf on the card (any text editor):
+# Setup: edit /mnt/mmc/wifi.conf on the card (ships with the package,
+# placeholder values = disabled until you edit them):
 #     SSID=MyNetworkName
 #     PASS=MyPassword
-#     PING=172.28.8.132     (optional: host to announce to)
-# Remove the file to disable. WPA/WPA2-PSK, 2.4 GHz networks only
+#     PING=192.168.1.131   (optional: host to announce itself to)
+# Delete the file to disable. WPA/WPA2-PSK, 2.4 GHz networks only
 # (the camera's radio is 2.4 GHz).
 #
 # Logs: /mnt/mmc/wifi.log
@@ -30,12 +31,20 @@ while IFS='=' read -r k v; do
         PING) PINGHOST="$v" ;;
     esac
 done < "$CONF"
-[ -z "$PINGHOST" ] && PINGHOST=172.28.8.132
+[ -z "$PINGHOST" ] && PINGHOST=192.168.1.131
+
+# placeholder/empty values = not configured yet: skip with a hint
+if [ -z "$SSID" ] || [ "$SSID" = "YourNetworkName" ] || [ "$PASS" = "YourWifiPassword" ]; then
+    {
+    echo "==== $(date) wifi.sh ===="
+    echo "SKIPPED: wifi.conf is not configured yet (empty or placeholder values)."
+    echo "Edit /mnt/mmc/wifi.conf (SSID=, PASS=) or delete it to disable Wi-Fi."
+    } >> "$LOG"
+    exit 0
+fi
 
 {
 echo "==== $(date) wifi.sh start ===="
-
-[ -n "$SSID" ] || { echo "no SSID in $CONF, abort"; exit 0; }
 
 # wait for the wireless interface (driver may load late)
 i=0
