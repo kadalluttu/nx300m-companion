@@ -15,3 +15,4 @@ resolution, trigger parsing).
 Run: `bash tests/test-lutwatch.sh` etc. Exit 0 = all pass.
 The lutwatch/picker-launch scripts stub paths and binaries into a scratch
 tree — they never touch real camera state.
+| `test-wifi.sh` | **Wi-Fi join script**: disabled without `wifi.conf`, conf parsing, wpa config generation, wext-failure fallback, DHCP + IP logging + agent announcement, open networks (11 checks) |

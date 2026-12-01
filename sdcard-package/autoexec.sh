@@ -20,6 +20,9 @@ inetd /mnt/mmc/inetd.conf
 # auto-stack 5MP burst sequences (NxStack night mode)
 /mnt/mmc/stackwatch.sh &
 
+# direct Wi-Fi join (edit wifi.conf on the card to enable)
+/mnt/mmc/wifi.sh &
+
 # launch the companion EFL app on the camera display
 # (SD-card copy wins; custom-firmware copy at /usr/bin/nxhello as fallback)
 (

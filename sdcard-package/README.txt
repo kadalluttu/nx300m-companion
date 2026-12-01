@@ -1,8 +1,8 @@
 NX300M SD card package (copy these files to the SD card root)
 ==============================================================
-PACKAGE VERSION: v8 (2026-11-30) - also shown on the hello app at boot
+PACKAGE VERSION: v9 (2026-11-30) - also shown on the hello app at boot
 Old cards are easy to spot: the hello screen shows no version line.
-v8 = auto night mode | v7 = nxstack manual | v5+ = photo grading works
+v9 = Wi-Fi agent access | v8 = auto night mode | v5+ = photo grading works
 (v4 and older have the .JPG-case bug: no *_LUT.jpg siblings appear)
 
 autoexec.sh     - runs at boot (requires MFW firmware or stock 1.10)
@@ -61,3 +61,20 @@ Manual:  nxstack <dir|files...> -o out.jpg [--mode tripod|global] [--ev -2]
 - tripod mode when the camera didn't move (fastest, cleanest)
 Validated: 29% noise reduction on handheld 5MP bursts (n=8) vs a single
 frame; aligner accurate to ~0.3 px. Stacking uses ~216MB RAM.
+
+WIFI AGENT ACCESS (v9)
+----------------------
+The camera joins YOUR Wi-Fi at boot, no camera app needed (the stock
+firmware has no generic Wi-Fi menu - this script drives the Wi-Fi
+stack directly as root). Then telnet to the camera (port 23, root)
+for a live shell.
+
+Setup: copy wifi.conf.example to wifi.conf on the card, edit it:
+  SSID=YourNetworkName     (2.4 GHz networks only!)
+  PASS=YourWifiPassword
+  PING=172.28.8.132        (host to announce itself to)
+Remove wifi.conf to disable. Logs: /mnt/mmc/wifi.log (shows the IP).
+
+IMPORTANT: the network must be the same LAN as the agent machine
+(172.28.8.x) for the agent to reach the camera. On boot the camera
+pings the PING host so the agent can find it in its ARP table.
